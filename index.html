@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peak Productivity Task Manager</title>
+    <meta name="description" content="A premium, glassmorphism task manager.">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+    <div id="sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <button id="close-sidebar" class="action-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#"><i class="fas fa-chart-pie"></i> Statistics</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </div>
+
+    <!-- Background glowing orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container glass-panel">
+        
+        <header>
+            <div class="header-top">
+                <div class="nav-btn"><i class="fas fa-bars"></i></div>
+                <div class="profile-pic">
+                    <img src="https://ui-avatars.com/api/?name=St&background=8b5cf6&color=fff" alt="Profile">
+                    <div class="online-indicator"></div>
+                </div>
+            </div>
+            
+            <h1 class="main-title">Boost <span>Your</span><br>Peak <span>Productivity!</span></h1>
+            
+            <div class="stats-card">
+                <div class="stats-info">
+                    <h3>Tasks done, goals won!</h3>
+                    <p>You have <span id="task-counter-num">0</span> <span id="task-counter-text">tasks today</span></p>
+                </div>
+                <div class="stats-badge" id="stats-badge">0 Tasks</div>
+                
+                <div class="category-pills">
+                    <div class="pill" data-category="Work"><span>Work</span><strong>0</strong></div>
+                    <div class="pill" data-category="Personal"><span>Personal</span><strong>0</strong></div>
+                    <div class="pill" data-category="Health"><span>Health</span><strong>0</strong></div>
+                    <div class="pill" data-category="Learning"><span>Learning</span><strong>0</strong></div>
+                </div>
+            </div>
+        </header>
+
+        <form id="task-form" class="task-form glass-panel-inner">
+            <div class="input-row">
+                <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off" required>
+                <select id="task-category" class="category-select">
+                    <option value="Work">Work</option>
+                    <option value="Personal" selected>Personal</option>
+                    <option value="Health">Health</option>
+                    <option value="Learning">Learning</option>
+                </select>
+            </div>
+            <button type="submit" id="add-btn" class="primary-gradient-btn"><i class="fas fa-plus"></i></button>
+        </form>
+
+        <div class="content-header">
+            <h2 class="section-title">Task List</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Done</button>
+            </div>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden fade-in">
+            <div class="empty-icon"><i class="fas fa-ghost"></i></div>
+            <p>You're all caught up! Time to chill.</p>
+        </div>
+
+        <div class="tasks-wrapper">
+            <ul id="task-list" class="task-list">
+                <!-- Tasks dynamic injection -->
+            </ul>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
